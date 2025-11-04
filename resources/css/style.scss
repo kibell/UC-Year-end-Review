@@ -15,15 +15,562 @@ body {
   font-family: "Inter", sans-serif;
 }
 
+// Optional: Enable scroll snap for perfect section alignment
+// Uncomment the lines below if you want sections to "snap" into view
+/*
+html {
+  scroll-snap-type: y mandatory;
+}
+
+section {
+  scroll-snap-align: start;
+}
+*/
+
+// Section visibility optimization
+section {
+  min-height: 100vh; // Ensure each section is at least full viewport height
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  // Override for specific sections that shouldn't be full height
+  &.welcome-section {
+    min-height: 100vh; // Keep full height for hero
+  }
+  
+  &:not(.welcome-section) {
+    min-height: 80vh; // Slightly smaller for content sections
+  }
+}
+
+// Ensure smooth section transitions
+section + section {
+  scroll-margin-top: 2rem; // Additional spacing for better scroll positioning
+}
+
+.text-left {
+  text-align: left;
+}
+
+
+.scroll-arrow-container {
+
+  position: absolute;
+  bottom: 1rem;
+}
+
+
+.scroll-link {
+  font-size: 24px;
+  animation: bounce 2s infinite;
+  display: inline-block; // This ensures transform works properly
+}
+
+// Stats Section Styles
+
+.stat-card {
+  border-radius: 121.5px;
+  position: relative;
+  display: flex;
+  padding: 0 2rem 0 5.5rem;
+  align-items: center;
+  width: 90%
+}
+
+.stat-number {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 86px;
+  text-align: center;
+  vertical-align: middle;
+  color: $heritage;
+  margin-right: 1.5rem;
+
+}
+
+.stat-label {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 24px;
+  line-height: 128%;
+  letter-spacing: 0%;
+  align-items: center;
+  color: $heritage;
+  text-align: left;
+
+}
 
 
 
+@media only screen and (max-width: $breakpoint-sm) {
 
-  
-  
-  
- 
-  
-  
- 
-  
+  .scroll-link {
+    font-size: 18px;
+  }
+
+
+}
+
+
+// Welcome section styles
+
+#welcome-section {
+  background: linear-gradient(248.62deg, #F4F0EC 80.79%, #FFFFFF 100%);
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/99eedebe-ff78-46cf-ba7b-39a857b641be.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+
+
+//Brightspace section styles
+#brightspace-section {
+  align-items: center;
+  justify-content: center;
+
+  .brightspace-icon {
+    width: 116px;
+    left: -50px;
+    position: absolute;
+  }
+
+
+  @media only screen and (max-width: $breakpoint-sm) {
+
+    .stat-card {
+      flex-direction: column;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      align-content: center;
+      width: 100%;
+      border-radius: 4rem;
+      margin-bottom: 4rem;
+      margin-top: 2rem;
+      padding: 2rem;
+    }
+
+    .brightspace-icon {
+      // position: relative;
+      align-items: center;
+      left: 7rem;
+      top: -4rem;
+    }
+
+    .stat-number {
+      font-size: 54px;
+      margin-right: 0em;
+
+    }
+
+    .stat-label {
+      text-align: center;
+      font-size: 18px;
+
+
+    }
+  }
+}
+
+
+// Credit section styles
+#credits-section {
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/a090bdf2-b153-4bef-add2-ae6c780a99d6.gif);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  align-items: center;
+  justify-content: center;
+
+
+  .credit-container {
+    background: #fff;
+    border-radius: 50% 50% 50% 0;
+    height: 30rem;
+    width: 85%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, .8), 0 1px 3px rgba(0, 0, 0, 0.08);
+    z-index: 2;
+
+    .stat-number {
+      height: 8rem;
+    }
+  }
+
+  .half-circle {
+    top: 0;
+    left: 0;
+  }
+
+  .spotted-bg {
+    top: -4rem;
+    right: -8rem;
+    width: 35rem;
+    z-index: 1;
+  }
+
+  .full-circle {
+    bottom: 0;
+    right: 0;
+  }
+
+
+  @media only screen and (max-width: $breakpoint-sm) {
+
+    .half-circle,
+    .spotted-bg,
+    .full-circle {
+      display: none;
+    }
+
+
+    .credit-container {
+      background: #fff;
+      border-radius: 50% 50% 50% 0;
+      height: 20rem;
+      width: 100%;
+
+      .stat-number {
+        height: auto;
+      }
+    }
+  }
+
+}
+
+
+// Meal section styles 
+#meals-section {
+
+  align-items: center;
+  justify-content: center;
+
+  .stat-meals-card {
+    border-radius: 0 7rem 0 7rem;
+    padding: 3rem;
+    box-shadow: 20px 22px 28.5px 0px #00000040;
+    width: 90%;
+
+
+    .stat-number {
+      line-height: 120%;
+    }
+
+  }
+
+  .meal-icon {
+    position: absolute;
+    left: -2rem;
+    top: -3rem;
+    width: 40%;
+  }
+
+  @media only screen and (max-width: $breakpoint-sm) {
+    .stat-meals-card {
+      border-radius: 0 5rem;
+      padding: 0;
+      width: 100%;
+
+      .stat-number {
+        line-height: 120%;
+        font-size: 54px;
+      }
+
+      .meal-icon {
+        position: static;
+      }
+
+    }
+
+  }
+}
+
+// Highest Grade styles
+
+#highest-grade-section {
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/e945e315-496c-43b6-a70d-812cb1cf4007.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+ align-items: center;
+  justify-content: center;
+
+  .hard-work {
+    border-radius: 0 15rem 0 15rem;
+    height: 40rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem 10rem;
+    box-shadow: 20px 22px 28.5px 0px #00000040;
+
+  }
+
+  .grade-card {
+    height: 20rem;
+    border: #fdb913 10px solid;
+    border-radius: 7rem 0 7rem 0;
+    bottom: 5rem;
+    right: -5rem;
+    position: absolute;
+    box-shadow: 20px 22px 28.5px 0px #00000040;
+
+
+  }
+
+  @media only screen and (max-width: $breakpoint-sm) {
+
+    .grade-card {
+      position: relative;
+      bottom: 0;
+      right: 0;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hard-work {
+      border-radius: 0;
+      height: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+    }
+
+
+  }
+
+
+
+}
+
+
+//Sports section styles
+
+#sports-section {
+   align-items: center;
+  justify-content: center;
+
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/e62665ee-72d5-4aaa-9fe2-4cc1b4d65505.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  .stat-card-sport {
+    border-radius: 4rem;
+    z-index: 2;
+    position: relative;
+    padding: 3rem
+  }
+
+  .stat-number {
+    margin: 0 auto;
+  }
+
+  .sports-rectangle-img-1 {
+    bottom: -1rem;
+    left: -1rem;
+    z-index: 1;
+    width: 35rem;
+  }
+
+  .sports-rectangle-img-2 {
+    top: -1rem;
+    right: -2rem;
+    z-index: 1;
+    width: 35rem;
+  }
+
+  @media only screen and (max-width: $breakpoint-sm) {
+
+
+    .sports-rectangle-img-1,
+    .sports-rectangle-img-2 {
+      display: none;
+    }
+
+    .stat-number {
+      font-size: 54px;
+      margin: 0 auto;
+    }
+
+    .stat-card-sport {
+      margin-bottom: 4rem;
+      padding: 3rem;
+      border-radius: 0;
+    }
+
+    .sport-row {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+  }
+}
+
+// Abroad section styles
+
+#abroad-section {
+   align-items: center;
+  justify-content: center;
+
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/143a19c9-ed41-42bb-9892-812bb8a4f2d0.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+
+  .abroad-corner-wrapper {
+    border-radius: 15rem 0 15rem 0;
+    padding: 6rem 3rem 8rem 6rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, .8), 0 1px 3px rgba(0, 0, 0, 0.08);
+    background-color: #fff;
+  }
+
+  .airplane-icon {
+    bottom: -11rem;
+    left: -14rem;
+  }
+
+  .location-wrapper {
+       top: 7em;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    position: absolute;
+  }
+
+  .location-text {
+    font-family: Inter;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 64px;
+    text-align: center;
+
+
+  }
+
+
+  @media only screen and (max-width: $breakpoint-sm) {
+
+    .abroad-corner-wrapper {
+      border-radius: 0;
+      padding: 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, .8), 0 1px 3px rgba(0, 0, 0, 0.08);
+      background-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .airplane-icon {
+      bottom: 0%;
+      left: 30%;
+      position: relative;
+      width: 50%;
+    }
+
+    .location-wrapper {
+      position: static;
+      gap: 0;
+    }
+
+    .location-text {
+      font-family: Inter;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 32px;
+      text-align: center;
+
+
+    }
+
+    .location-pin {
+      width: 20%;
+    }
+  }
+}
+
+//Campus Involvement Section Styles
+#campus-involvement-section {
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/14d19882-c0d4-4101-a3a8-de9d879fccdc.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+   align-items: center;
+  justify-content: center;
+
+
+  .involve-card {
+    border-radius: 7rem 0 7rem 0;
+    padding: 2rem;
+    border: solid 10px #fff;
+    background-color: $light-blue;
+    width: 90%;
+    box-shadow: 20px 22px 28.5px 0px #00000040;
+
+  }
+
+  .corner-icon-wrapper.position-absolute {
+    left: -3rem;
+    bottom: 2.5rem;
+  }
+
+  img.corner-icon.position-absolute {
+    top: 2rem;
+    left: 1rem;
+  }
+
+  .involve-card-wrapper {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+  }
+
+}
+
+#wrapped-section {
+   align-items: center;
+  justify-content: center;
+background-color: #f9b318;
+
+  .social-icon-wrapper {
+    gap: 1rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-20px);
+  }
+
+  60% {
+    transform: translateY(-10px);
+  }
+}

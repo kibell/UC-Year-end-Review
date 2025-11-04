@@ -1,7 +1,7 @@
 
 h1 {
   color: $heritage;
-  font-size: $font-size-6xl;
+  font-size: 60px;
   font-weight: bold;
   font-family: $inter;
 }
@@ -10,25 +10,33 @@ h2 {
   margin-bottom: 1.5rem;
   color: $heritage;
   font-weight: 700; 
-  font-size: $font-size-6xl;
+  font-size: 50px;
   font-family: $inter;
 }
 
 
 h3 {
-  color: $ink-blue;
-  font-size: $font-size-2xl;
-  font-family: $inter;
-  font-weight: 900;
+  font-family: Inter;
+font-weight: 700;
+font-style: Bold;
+font-size: 40px;
+line-height: 148%;
+letter-spacing: 0%;
+text-align: center;
+
 }
 
-p,
-li {
-  font-family: $inter;
-  font-size: $font-size-md;
+p {
+
+  font-family: Inter;
   font-weight: 400;
-  color: #666666;
-  line-height: 1.5;
+  font-style: Regular;
+  font-size: 36px;
+  line-height: 148%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: $ink-blue;
+
 }
 
 li {
@@ -40,7 +48,7 @@ a.head-link {
   font-weight: 700;
   line-height: 24px;
   font-family: $inter;
-  color: #fff;
+  color: $ink-blue;
   text-decoration: none;
 }
 
@@ -57,3 +65,28 @@ color: $heritage;
 font-weight: 700;
 text-decoration: none;
 }
+
+section {
+  min-height: 100vh;
+  position: relative;
+    display: flex;
+  justify-content: center;
+}
+
+ @media only screen and (max-width: $breakpoint-sm) {
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 20px;
+  }
+ }

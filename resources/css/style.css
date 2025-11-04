@@ -1,49 +1,139 @@
-/* Font size */
+/* ===============================================
+   UC YEAR-END REVIEW - STYLESHEET
+   =============================================== */
+
+/* ===============================================
+   1. VARIABLES & FONT SIZES
+   =============================================== */
+/* Font size reference */
 /* 18px */
-/*20 px*/
-/*24px h2 tag */
+/* 20px */
+/* 24px h2 tag */
 /* 32px */
 /* 36px */
-/* 40px  h1 tag* /
-$font-size-7xl: 4rem; /*64px */
+/* 40px h1 tag */
+/* 64px font-size-7xl */
+
+/* ===============================================
+   2. BASE STYLES
+   =============================================== */
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* ===============================================
+   3. COLOR UTILITIES
+   =============================================== */
 .ink-blue {
   color: #00244e;
 }
 
 .heritage {
-  color: #0a3370;
+  color: #0a3370 !important;
 }
 
 .bg-lightgray {
   background: #F9F9F9;
 }
 
-.accordion-header {
-  font-weight: 600;
-  font-size: 18px;
+.bg-skyblue {
+  background: #009dea !important;
+}
+
+.bg-primary {
+  background: #fdb913 !important;
+}
+
+.bg-lightblue {
+  background: #E6F0F7 !important;
+}
+
+.bg-light {
+  background: #F4F0EC !important;
+}
+
+.bg-hero-blue {
+  background: #2066a2 !important;
+}
+
+/* ===============================================
+   4. TYPOGRAPHY
+   =============================================== */
+h1 {
+  color: #0a3370;
+  font-size: 60px;
+  font-weight: bold;
   font-family: "Inter", sans-serif;
-  color: #0a3370;
 }
 
-.accordion-button.collapsed::after {
-  font-family: "FontAwesome";
-  content: "\f067";
+h2 {
+  margin-bottom: 1.5rem;
+  color: #0a3370;
+  font-weight: 700;
+  font-size: 50px;
+  font-family: "Inter", sans-serif;
+}
+
+h3 {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 40px;
+  line-height: 148%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+p {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 36px;
+  line-height: 148%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: #00244e;
+}
+
+li {
+  margin-bottom: 15px;
+}
+
+/* ===============================================
+   5. LINKS
+   =============================================== */
+a {
+  color: #0a3370;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.head-link {
   font-size: 1rem;
-  color: #0a3370;
-  float: right;
-  background-image: none;
+  font-weight: 700;
+  line-height: 24px;
+  font-family: "Inter", sans-serif;
+  color: #00244e;
+  text-decoration: none;
 }
 
-.accordion-button:not(.collapsed)::after {
-  font-family: "FontAwesome";
-  content: "\f068";
-  color: #0a3370;
-  float: right;
-  font-size: 1.25rem;
-  background-image: none;
-  transform: none;
+a.head-link:hover,
+a.head-link:focus {
+  -webkit-text-decoration: underline #70abdb 2px;
+          text-decoration: underline #70abdb 2px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+  color: #fff;
 }
 
+.primary-link {
+  color: #fdb913;
+  font-weight: 400 !important;
+}
+
+/* ===============================================
+   6. BUTTONS
+   =============================================== */
 .btn {
   padding: 0.6rem 0.9rem;
   border-radius: 3px;
@@ -57,6 +147,7 @@ $font-size-7xl: 4rem; /*64px */
   border-color: #fdb913;
   color: #0a3370;
 }
+
 .btn-primary:hover {
   background-color: #fee097;
   border-color: #fee097;
@@ -85,12 +176,50 @@ $font-size-7xl: 4rem; /*64px */
   font-size: var(--font-size-md);
 }
 
-@media only screen and (max-width: 576px) {
-  .mobile-btn-w {
-    width: 100%;
-    margin-bottom: 0.275rem;
-  }
+/* ===============================================
+   7. NAVIGATION
+   =============================================== */
+.navbar {
+  background-color: #ffffff;
 }
+
+.nav-link {
+  color: #00244e;
+  font-weight: 700 !important;
+}
+
+/* ===============================================
+   8. ACCORDION COMPONENTS
+   =============================================== */
+.accordion-header {
+  font-weight: 600;
+  font-size: 18px;
+  font-family: "Inter", sans-serif;
+  color: #0a3370;
+}
+
+.accordion-button.collapsed::after {
+  font-family: "FontAwesome";
+  content: "\f067";
+  font-size: 1rem;
+  color: #0a3370;
+  float: right;
+  background-image: none;
+}
+
+.accordion-button:not(.collapsed)::after {
+  font-family: "FontAwesome";
+  content: "\f068";
+  color: #0a3370;
+  float: right;
+  font-size: 1.25rem;
+  background-image: none;
+  transform: none;
+}
+
+/* ===============================================
+   9. CARDS
+   =============================================== */
 .card-header {
   font-size: 1.25rem;
   font-weight: 700;
@@ -115,10 +244,351 @@ $font-size-7xl: 4rem; /*64px */
   font-family: "Inter", sans-serif;
 }
 
+/* ===============================================
+   10. LAYOUT UTILITIES
+   =============================================== */
 .min-h-18 {
   min-height: 18rem;
 }
 
+.text-left {
+  text-align: left;
+}
+
+/* ===============================================
+   11. SECTIONS (GENERAL)
+   =============================================== */
+/* Commented out scroll snap functionality */
+/*
+html {
+  scroll-snap-type: y mandatory;
+}
+
+section {
+  scroll-snap-align: start;
+}
+*/
+
+section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+section.welcome-section {
+  min-height: 100vh;
+}
+
+section:not(.welcome-section) {
+  min-height: 80vh;
+}
+
+section + section {
+  scroll-margin-top: 2rem;
+}
+
+/* ===============================================
+   12. SCROLL COMPONENTS
+   =============================================== */
+.scroll-arrow-container {
+  position: absolute;
+  bottom: 1rem;
+}
+
+.scroll-link {
+  font-size: 24px;
+  animation: bounce 2s infinite;
+  display: inline-block;
+}
+
+/* ===============================================
+   13. STATISTICS COMPONENTS
+   =============================================== */
+.stat-card {
+  border-radius: 121.5px;
+  position: relative;
+  display: flex;
+  padding: 0 2rem 0 5.5rem;
+  align-items: center;
+  width: 90%;
+}
+
+.stat-number {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 86px;
+  text-align: center;
+  vertical-align: middle;
+  color: #0a3370;
+  margin-right: 1.5rem;
+}
+
+.stat-label {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 24px;
+  line-height: 128%;
+  letter-spacing: 0%;
+  align-items: center;
+  color: #0a3370;
+  text-align: left;
+}
+
+/* ===============================================
+   14. SPECIFIC SECTIONS
+   =============================================== */
+
+/* Welcome Section */
+#welcome-section {
+  background: linear-gradient(248.62deg, #F4F0EC 80.79%, #FFFFFF 100%);
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/99eedebe-ff78-46cf-ba7b-39a857b641be.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Brightspace Section */
+#brightspace-section {
+  align-items: center;
+  justify-content: center;
+}
+
+#brightspace-section .brightspace-icon {
+  width: 116px;
+  left: -50px;
+  position: absolute;
+}
+
+/* Credits Section */
+#credits-section {
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/a090bdf2-b153-4bef-add2-ae6c780a99d6.gif);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  align-items: center;
+  justify-content: center;
+}
+
+#credits-section .credit-container {
+  background: #fff;
+  border-radius: 50% 50% 50% 0;
+  height: 30rem;
+  width: 85%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+
+#credits-section .credit-container .stat-number {
+  height: 8rem;
+}
+
+#credits-section .half-circle {
+  top: 0;
+  left: 0;
+}
+
+#credits-section .spotted-bg {
+  top: -4rem;
+  right: -8rem;
+  width: 35rem;
+  z-index: 1;
+}
+
+#credits-section .full-circle {
+  bottom: 0;
+  right: 0;
+}
+
+/* Meals Section */
+#meals-section {
+  align-items: center;
+  justify-content: center;
+}
+
+#meals-section .stat-meals-card {
+  border-radius: 0 7rem 0 7rem;
+  padding: 3rem;
+  box-shadow: 20px 22px 28.5px 0px rgba(0, 0, 0, 0.2509803922);
+  width: 90%;
+}
+
+#meals-section .stat-meals-card .stat-number {
+  line-height: 120%;
+}
+
+#meals-section .meal-icon {
+  position: absolute;
+  left: -2rem;
+  top: -3rem;
+  width: 40%;
+}
+
+/* Highest Grade Section */
+#highest-grade-section {
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/e945e315-496c-43b6-a70d-812cb1cf4007.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  align-items: center;
+  justify-content: center;
+}
+
+#highest-grade-section .hard-work {
+  border-radius: 0 15rem 0 15rem;
+  height: 40rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem 10rem;
+  box-shadow: 20px 22px 28.5px 0px rgba(0, 0, 0, 0.2509803922);
+}
+
+#highest-grade-section .grade-card {
+  height: 20rem;
+  border: #fdb913 10px solid;
+  border-radius: 7rem 0 7rem 0;
+  bottom: 5rem;
+  right: -5rem;
+  position: absolute;
+  box-shadow: 20px 22px 28.5px 0px rgba(0, 0, 0, 0.2509803922);
+}
+
+/* Sports Section */
+#sports-section {
+  align-items: center;
+  justify-content: center;
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/e62665ee-72d5-4aaa-9fe2-4cc1b4d65505.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+#sports-section .stat-card-sport {
+  border-radius: 4rem;
+  z-index: 2;
+  position: relative;
+  padding: 3rem;
+}
+
+#sports-section .stat-number {
+  margin: 0 auto;
+}
+
+#sports-section .sports-rectangle-img-1 {
+  bottom: -1rem;
+  left: -1rem;
+  z-index: 1;
+  width: 35rem;
+}
+
+#sports-section .sports-rectangle-img-2 {
+  top: -1rem;
+  right: -2rem;
+  z-index: 1;
+  width: 35rem;
+}
+
+/* Study Abroad Section */
+#abroad-section {
+  align-items: center;
+  justify-content: center;
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/143a19c9-ed41-42bb-9892-812bb8a4f2d0.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+#abroad-section .abroad-corner-wrapper {
+  border-radius: 15rem 0 15rem 0;
+  padding: 6rem 3rem 8rem 6rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-color: #fff;
+}
+
+#abroad-section .airplane-icon {
+  bottom: -11rem;
+  left: -14rem;
+}
+
+#abroad-section .location-wrapper {
+  top: 7em;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  position: absolute;
+}
+
+#abroad-section .location-text {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 64px;
+  text-align: center;
+}
+
+/* Campus Involvement Section */
+#campus-involvement-section {
+  background-image: url(https://image.dream.snhu.edu/lib/fe9213737461067576/m/1/14d19882-c0d4-4101-a3a8-de9d879fccdc.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  align-items: center;
+  justify-content: center;
+}
+
+#campus-involvement-section .involve-card {
+  border-radius: 7rem 0 7rem 0;
+  padding: 2rem;
+  border: solid 10px #fff;
+  background-color: #E6F0F7;
+  width: 90%;
+  box-shadow: 20px 22px 28.5px 0px rgba(0, 0, 0, 0.2509803922);
+}
+
+#campus-involvement-section .corner-icon-wrapper.position-absolute {
+  left: -3rem;
+  bottom: 2.5rem;
+}
+
+#campus-involvement-section img.corner-icon.position-absolute {
+  top: 2rem;
+  left: 1rem;
+}
+
+#campus-involvement-section .involve-card-wrapper {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wrapped Section */
+#wrapped-section {
+  align-items: center;
+  justify-content: center;
+  background-color: #f9b318;
+}
+
+#wrapped-section .social-icon-wrapper {
+  gap: 1rem;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ===============================================
+   15. FOOTER
+   =============================================== */
 .snhu-logo-footer {
   height: auto;
   width: 100%;
@@ -141,83 +611,213 @@ footer.mobile {
   display: none;
 }
 
-.navbar {
-  background-color: #00244e;
+.next-term-text {
+  font-family: Inter;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  text-align: center;
+  vertical-align: middle;
 }
 
-.primary-link {
-  color: #fdb913;
-  font-weight: 400 !important;
+/* ===============================================
+   16. ANIMATIONS
+   =============================================== */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-20px);
+  }
+  60% {
+    transform: translateY(-10px);
+  }
 }
 
+/* ===============================================
+   17. MEDIA QUERIES
+   =============================================== */
+
+/* Mobile Styles */
 @media only screen and (max-width: 576px) {
+  /* Typography Mobile */
+  h1 {
+    font-size: 40px;
+  }
+  
+  h2 {
+    font-size: 32px;
+  }
+  
+  h3 {
+    font-size: 24px;
+  }
+  
+  p {
+    font-size: 20px;
+  }
+
+  /* Button Mobile */
+  .mobile-btn-w {
+    width: 100%;
+    margin-bottom: 0.275rem;
+  }
+
+  /* Navigation Mobile */
   .navbar > .container {
     justify-content: center;
     text-align: center;
   }
+  
   .navbar-nav {
     flex-direction: row;
   }
-}
-h1 {
-  color: #0a3370;
-  font-size: 2.5rem;
-  font-weight: bold;
-  font-family: "Inter", sans-serif;
+
+  /* Scroll Link Mobile */
+  .scroll-link {
+    font-size: 18px;
+  }
+
+  /* Brightspace Section Mobile */
+  #brightspace-section .stat-card {
+    flex-direction: column;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    width: 100%;
+    border-radius: 4rem;
+    margin-bottom: 4rem;
+    margin-top: 2rem;
+    padding: 2rem;
+  }
+  
+  #brightspace-section .brightspace-icon {
+    align-items: center;
+    left: 7rem;
+    top: -4rem;
+  }
+  
+  #brightspace-section .stat-number {
+    font-size: 54px;
+    margin-right: 0em;
+  }
+  
+  #brightspace-section .stat-label {
+    text-align: center;
+    font-size: 18px;
+  }
+
+  /* Credits Section Mobile */
+  #credits-section .half-circle,
+  #credits-section .spotted-bg,
+  #credits-section .full-circle {
+    display: none;
+  }
+  
+  #credits-section .credit-container {
+    background: #fff;
+    border-radius: 50% 50% 50% 0;
+    height: 20rem;
+    width: 100%;
+  }
+  
+  #credits-section .credit-container .stat-number {
+    height: auto;
+  }
+
+  /* Meals Section Mobile */
+  #meals-section .stat-meals-card {
+    border-radius: 0 5rem;
+    padding: 0;
+    width: 100%;
+  }
+  
+  #meals-section .stat-meals-card .stat-number {
+    line-height: 120%;
+    font-size: 54px;
+  }
+  
+  #meals-section .stat-meals-card .meal-icon {
+    position: static;
+  }
+
+  /* Highest Grade Section Mobile */
+  #highest-grade-section .grade-card {
+    position: relative;
+    bottom: 0;
+    right: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #highest-grade-section .hard-work {
+    border-radius: 0;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+  }
+
+  /* Sports Section Mobile */
+  #sports-section .sports-rectangle-img-1,
+  #sports-section .sports-rectangle-img-2 {
+    display: none;
+  }
+  
+  #sports-section .stat-number {
+    font-size: 54px;
+    margin: 0 auto;
+  }
+  
+  #sports-section .stat-card-sport {
+    margin-bottom: 4rem;
+    padding: 3rem;
+    border-radius: 0;
+  }
+  
+  #sports-section .sport-row {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  /* Study Abroad Section Mobile */
+  #abroad-section .abroad-corner-wrapper {
+    border-radius: 0;
+    padding: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.08);
+    background-color: transparent;
+    color: #FFFFFF;
+  }
+  
+  #abroad-section .airplane-icon {
+    bottom: 0%;
+    left: 30%;
+    position: relative;
+    width: 50%;
+  }
+  
+  #abroad-section .location-wrapper {
+    position: static;
+    gap: 0;
+  }
+  
+  #abroad-section .location-text {
+    font-family: Inter;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 32px;
+    text-align: center;
+  }
+  
+  #abroad-section .location-pin {
+    width: 20%;
+  }
 }
 
-h2 {
-  margin-bottom: 1.5rem;
-  color: #0a3370;
-  font-weight: 700;
-  font-size: 2.5rem;
-  font-family: "Inter", sans-serif;
-}
-
-h3 {
-  color: #00244e;
-  font-size: 1.5rem;
-  font-family: "Inter", sans-serif;
-  font-weight: 900;
-}
-
-p,
-li {
-  font-family: "Inter", sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  color: #666666;
-  line-height: 1.5;
-}
-
-li {
-  margin-bottom: 15px;
-}
-
-a.head-link {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 24px;
-  font-family: "Inter", sans-serif;
-  color: #fff;
-  text-decoration: none;
-}
-
-a.head-link:hover,
-a.head-link:focus {
-  -webkit-text-decoration: underline #70abdb 2px;
-          text-decoration: underline #70abdb 2px;
-  text-underline-offset: 5px;
-  cursor: pointer;
-  color: #fff;
-}
-
-a {
-  color: #0a3370;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-body {
-  font-family: "Inter", sans-serif;
-}/*# sourceMappingURL=style.css.map */
+/*# sourceMappingURL=style.css.map */

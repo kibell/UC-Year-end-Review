@@ -2,12 +2,17 @@
 
 
  .navbar {
-    background-color:$ink-blue;
+    background-color:#ffffff;
   }
 
   .primary-link {
     color: $primary;
     font-weight: 400 !important;
+  }
+
+  .nav-link {
+    color: $ink-blue;
+    font-weight: 700 !important;
   }
 
   @media only screen and (max-width: $breakpoint-sm) {

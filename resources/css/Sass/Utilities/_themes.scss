@@ -5,6 +5,9 @@ $heritage: #0a3370;
 $ink-blue: #00244e;
 $sky-blue:#009dea;
 $hero-blue: #2066a2;
+$light-blue: #E6F0F7;
+$light: #F4F0EC;
+;
 
 //Hover State
 $primary-hover: #fee097;
@@ -17,10 +20,32 @@ $inter: "Inter", sans-serif;
 }
 
 .heritage {
-    color: $heritage
+    color: $heritage !important
 }
   
 
 .bg-lightgray {
     background: #F9F9F9;
 }
+
+.bg-skyblue {
+    background: $sky-blue !important;
+}
+
+
+.bg-primary {
+    background: $primary !important;
+}
+
+.bg-lightblue {
+    background: $light-blue !important;
+}
+
+
+.bg-light{
+    background: $light !important;
+}
+
+.bg-hero-blue {
+    background: $hero-blue !important;
+}   
